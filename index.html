@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홈 · 할망이 골라 주는 오름</title>
+<style>
+  :root { --ink:#26332d; --sub:#66756d; --line:#d6e2da; --bg:#f3f7f2; --accent:#2f7d5b; --accent-d:#256347; --soft:#e4f1e9; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; color:var(--ink); background:var(--bg); display:flex; justify-content:center; }
+  .app { width:100%; max-width:520px; padding:36px 20px 28px; }
+  .mark { font-size:14px; color:var(--sub); margin:0 0 8px; }
+  h1 { font-size:30px; line-height:1.35; margin:0 0 12px; }
+  .lead { font-size:16px; line-height:1.7; color:var(--sub); margin:0 0 28px; }
+  .big { display:block; text-decoration:none; background:var(--accent); color:#fff; border-radius:16px; padding:22px 20px; margin-bottom:14px; }
+  .big:hover { background:var(--accent-d); }
+  .big b { display:block; font-size:21px; }
+  .big span { display:block; margin-top:6px; font-size:14px; opacity:.9; }
+  .sub { display:block; text-decoration:none; color:var(--ink); background:#fff; border:2px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:12px; }
+  .sub:hover { border-color:#9cc9b2; }
+  .sub b { font-size:16px; }
+  .sub span { display:block; margin-top:3px; font-size:13px; color:var(--sub); }
+  a:focus-visible { outline:3px solid #f0b84a; outline-offset:2px; }
+</style>
+</head>
+<body>
+<main class="app">
+  <p class="mark">설문대할망의 제주 오름 길잡이</p>
+  <h1>어서 오라.<br>오름 길은 내가 골라 주마.</h1>
+  <p class="lead">누구와 오는지, 얼마나 걸을 수 있는지, 시간은 얼마나 있는지, 어떤 풍경이 좋은지 네 가지만 말해 보라.</p>
+
+  <a class="big" href="taste.html">
+    <b>내 취향 말하기</b>
+    <span>질문 4개 · 버튼만 누르면 된다</span>
+  </a>
+
+  <a class="sub" href="data.html"><b>오름 25곳 표로 보기</b><span>지역, 난이도, 시간, 풍경을 한눈에</span></a>
+</main>
+</body>
+</html>

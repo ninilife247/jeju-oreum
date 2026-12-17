@@ -1,0 +1,38 @@
+# 비밀 값(API 키, 토큰, 비밀번호)이 든 파일이 GitHub에 올라가지 않게 하는 목록이다.
+# 이 저장소는 공개라서, 한 번 올라간 키는 지워도 기록에 남는다.
+#
+# config.js는 일부러 여기에 넣지 않았다. 키 없이 서버 주소만 적는 파일이라
+# 올라가도 되고, 앱이 이 파일을 읽어야 동작한다. (docs/AI연결구조.md)
+# 키는 config.js에 쓰지 말고, 중계 서버의 환경 변수에만 둔다.
+
+# ── 환경 변수·키 파일 ──
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+service-account*.json
+credentials*.json
+secrets.*
+*secret*.json
+
+# ── 내 컴퓨터에서만 쓰는 설정 ──
+# 키가 든 설정이 꼭 필요하면 이름을 아래처럼 지어 쓰면 올라가지 않는다.
+config.local.js
+*.local.js
+*.local.json
+.claude/settings.local.json
+
+# ── 작업 중 생기는 파일 ──
+node_modules/
+__pycache__/
+*.pyc
+*.log
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
