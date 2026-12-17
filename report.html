@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>귤도감 설문 리포트</title>
+<style>
+  :root {
+    --bg: #faf8f4; --card: #ffffff; --ink: #1f2420; --muted: #5d655f; --line: #e6e1d8; --track: #efebe3;
+    --accent: #e8730c;
+    --c1: #e8730c; --c2: #2f7d6d; --c3: #4a6fa5; --c4: #b0892b; --c5: #8a6bbf; --c6: #8c948f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161a17; --card: #1f2521; --ink: #eef1ed; --muted: #aab3ac; --line: #2f3731; --track: #2a312c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; line-height: 1.6; }
+  main { max-width: 880px; margin: 0 auto; padding: 40px 20px 72px; }
+  header h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 26px 0 8px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .tile b { display: block; font-size: 30px; line-height: 1.2; color: var(--accent); }
+  .tile span { color: var(--muted); font-size: 14px; }
+  section.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px 20px; margin-top: 18px; }
+  section.card h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.4; }
+  section.card h2 .no { color: var(--accent); margin-right: 6px; }
+  .sub { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+  .analysis { margin: 18px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--track); border-radius: 0 8px 8px 0; font-size: 15px; }
+  .analysis p { margin: 0; }
+  .analysis p + p { margin-top: 4px; }
+
+  /* horizontal bars */
+  .bar { margin: 10px 0; }
+  .bar .top { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .bar .top .v { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bar .track { height: 12px; background: var(--track); border-radius: 6px; margin-top: 4px; overflow: hidden; }
+  .bar .fill { height: 100%; background: var(--c1); border-radius: 6px; }
+  .bar.top1 .top .l { font-weight: 700; }
+
+  /* column chart */
+  .cols { display: flex; align-items: flex-end; gap: 12px; height: 190px; padding-top: 8px; }
+  .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+  .col .n { font-size: 13px; color: var(--muted); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+  .col .b { width: 100%; max-width: 74px; background: var(--c1); border-radius: 6px 6px 0 0; min-height: 3px; }
+  .collabels { display: flex; gap: 12px; border-top: 1px solid var(--line); padding-top: 6px; }
+  .collabels div { flex: 1; text-align: center; font-size: 13px; }
+
+  /* donut */
+  .donutwrap { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .donutwrap svg { width: 170px; height: 170px; flex: none; }
+  .legend { flex: 1; min-width: 240px; }
+  .legend .it { display: flex; align-items: baseline; gap: 10px; margin: 7px 0; font-size: 14px; }
+  .legend .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; transform: translateY(1px); }
+  .legend .l { flex: 1; }
+  .legend .v { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .center-n { font-size: 24px; font-weight: 700; fill: var(--ink); }
+  .center-s { font-size: 9px; fill: var(--muted); }
+
+  /* free text */
+  .theme { margin: 16px 0 0; }
+  .theme .head { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 700; }
+  .theme .head .v { color: var(--muted); font-weight: 400; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .theme .track { height: 10px; background: var(--track); border-radius: 5px; margin: 5px 0 6px; overflow: hidden; }
+  .theme .fill { height: 100%; background: var(--c2); border-radius: 5px; }
+  .theme q { display: block; font-size: 13.5px; color: var(--muted); margin: 3px 0 0 2px; quotes: "“" "”"; }
+  /* groups */
+  .stack { display: flex; height: 34px; border-radius: 8px; overflow: hidden; margin: 6px 0 10px; }
+  .stack div { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; font-weight: 700; }
+  .stack-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; margin-bottom: 6px; }
+  .stack-legend .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; transform: translateY(1px); }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; margin-top: 14px; }
+  .gcard { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 12px; border-top-width: 4px; }
+  .gcard h3 { margin: 0; font-size: 17px; line-height: 1.4; }
+  .gcard .size { color: var(--muted); font-size: 13.5px; margin: 2px 0 10px; font-variant-numeric: tabular-nums; }
+  .gcard dl { margin: 0; }
+  .gcard dt { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 10px; }
+  .gcard dd { margin: 1px 0 0; font-size: 14.5px; }
+  .gcard dd.key { font-weight: 700; }
+  .gcard dd small { color: var(--muted); font-weight: 400; font-size: 13px; }
+  .notes { margin: 14px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+  .notes li { margin: 3px 0; }
+  /* insights */
+  .ins { display: grid; grid-template-columns: 34px 1fr; gap: 4px 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .ins:first-of-type { border-top: 0; padding-top: 4px; }
+  .ins .badge { grid-row: 1 / span 3; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .ins h3 { margin: 0; font-size: 16.5px; line-height: 1.4; }
+  .ins .why, .ins .do { margin: 0; font-size: 14.5px; }
+  .ins .why { color: var(--muted); }
+  .ins .tag { display: inline-block; min-width: 56px; font-size: 12px; font-weight: 700; color: var(--accent); margin-right: 6px; }
+  .toc { margin-top: 10px; font-size: 14px; }
+  .toc a { color: var(--accent); }
+  /* PDF button (screen only) */
+  .actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-bottom: 14px; }
+  .actions small { color: var(--muted); font-size: 12.5px; }
+  .pdf-btn { appearance: none; border: 0; border-radius: 8px; padding: 9px 16px; font: inherit; font-size: 14px; font-weight: 700;
+    background: var(--accent); color: #fff; cursor: pointer; white-space: nowrap; flex: none; }
+  a.pdf-btn { text-decoration: none; display: inline-block; line-height: 1.5; }
+  .word-btn { background: #2b579a; }
+  .excel-btn { background: #217346; }
+  .actions { flex-wrap: wrap; row-gap: 6px; }
+  .actions small { order: 2; flex: 1 0 100%; text-align: right; }
+  .pdf-btn:hover { filter: brightness(0.93); }
+  .pdf-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  /* print: A4, no page-splitting of charts, no button */
+  @page { size: A4; margin: 14mm; }
+  @media print {
+    :root { --bg: #ffffff; --card: #ffffff; --ink: #1f2420; --muted: #5d655f; --line: #d9d4ca; --track: #efebe3; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fff; font-size: 12.5px; }
+    main { max-width: none; padding: 0; }
+    .no-print, .toc { display: none !important; }
+    header h1 { font-size: 26px; }
+    section.card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; margin-top: 10px; padding: 12px 16px 10px; }
+    section.card h2 { font-size: 16px; }
+    .sub { margin-bottom: 8px; }
+    .bar { margin: 6px 0; }
+    .bar .track { height: 9px; margin-top: 3px; }
+    .cols { height: 150px; }
+    .donutwrap svg { width: 140px; height: 140px; }
+    .analysis { margin-top: 10px; padding: 8px 12px; font-size: 12.5px; }
+    /* long sections may continue on the next page, but not through the middle of an item */
+    #free.card, #groups.card, #insights.card { break-inside: auto; page-break-inside: auto; border: 0; padding: 0; }
+    #groups.card, #insights.card { break-before: page; page-break-before: always; }
+    section.card h2 { break-after: avoid; page-break-after: avoid; }
+    .gcard, .ins, .theme, .bar, .tile, .analysis, .donutwrap, .cols, .stack, .stack-legend { break-inside: avoid; page-break-inside: avoid; }
+    .groups { display: block; }
+    .gcard { margin-bottom: 10px; }
+    .tiles { grid-template-columns: repeat(3, 1fr); }
+    .analysis { break-before: avoid; page-break-before: avoid; }
+  }
+  footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="actions no-print">
+    <small>PDF: 인쇄 창에서 대상(프린터)을 "PDF로 저장"으로 고르세요. Word·Excel: report.html과 같은 폴더의 파일이 내려받아집니다.</small>
+    <a class="pdf-btn word-btn" href="report.docx" download="report.docx">Word로 받기</a>
+    <a class="pdf-btn excel-btn" href="report.xlsx" download="report.xlsx">Excel로 받기</a>
+    <button type="button" class="pdf-btn" onclick="window.print()">PDF로 저장</button>
+  </div>
+  <header>
+    <h1>귤도감 설문 리포트</h1>
+    <p>응답자 50명 · 객관식 9문항, 주관식 1문항 · 출처: docs/설문결과.xlsx</p>
+    <p class="toc"><a href="#groups">응답자 그룹 4가지 ↓</a> · <a href="#insights">핵심 인사이트 5가지 ↓</a></p>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div id="charts"></div>
+
+  <section class="card" id="free">
+    <h2><span class="no">Q10</span>감귤도감에 바라는 점이나 불편했던 경험 (주관식)</h2>
+    <p class="sub">25명(50%)이 답했습니다. 비슷한 내용끼리 묶어 많이 나온 순서로 보여 줍니다. 한 답변은 한 묶음에만 넣었습니다.</p>
+    <div id="themes"></div>
+    <div class="analysis">
+      <p>외국어·번역 지원이 5건으로 가장 많았습니다. 영어로 쓴 답변이 5건 있었고, 그중 4건이 외국인 여행자 입장의 요청(영문 이름·가격 표시, 영어·중국어 지원, 외국인이 갈 수 있는 농장 지도)이었습니다.</p>
+      <p>지도·여행 동선, 아이와 함께 쓰기, 주문·예약 연결이 각 4건으로 그다음이고, 객관식에서 높았던 지도와 선물·택배 기능을 주관식 의견이 뒷받침합니다.</p>
+    </div>
+  </section>
+
+  <section class="card" id="groups">
+    <h2>응답자 그룹 4가지</h2>
+    <p class="sub">"감귤도감을 어떤 상황에서 쓰고 싶은가"(Q6) 답변을 기준으로 50명을 나눴습니다. 그룹별 비율은 응답자 50명 기준, 그룹 안의 숫자는 그 그룹 인원 기준입니다.</p>
+    <div class="stack" id="stack" role="img"></div>
+    <div class="stack-legend" id="stackLegend"></div>
+    <div class="groups" id="groupCards"></div>
+    <div class="analysis">
+      <p>가장 큰 그룹은 여행 중 현장 탐색형(32%)이고, 이 그룹이 지도 기능을 가장 뚜렷하게 원합니다(63%).</p>
+      <p>그룹마다 1순위 기능이 다릅니다(지도, 보관·먹는 방법, 선물·택배, 수집 도감). 한 가지 기능으로 모두를 만족시키기보다 그룹별 진입 경로를 나누는 편이 맞습니다.</p>
+    </div>
+    <ul class="notes">
+      <li>분류 기준: Q6에서 여러 상황을 고른 사람은 아이와 함께 → 먹어 본 품종 기록 → 선물 고르기 → 여행 중 구매처·체험 농장 순으로 처음 해당하는 그룹에 넣었습니다.</li>
+      <li>"기타" 5명은 "사기 전에 품종 고를 때" 등 한 가지 상황만 골라 별도 그룹으로 만들지 않았습니다.</li>
+      <li>설문에 동행과 이동 수단을 묻는 문항이 없습니다. 동행은 Q6 선택과 주관식 언급으로만, 이동 수단은 주관식 언급으로만 적었고 그룹 전체의 특징이라고 보기는 어렵습니다.</li>
+      <li>그룹 인원이 8~16명이라 비율은 경향을 보는 용도로만 참고해 주세요.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="insights">
+    <h2>핵심 인사이트 5가지</h2>
+    <p class="sub">위 결과를 바탕으로 정리했습니다. 숫자는 모두 응답자 50명 기준이며, 주관식 근거는 답변한 25명 기준입니다.</p>
+
+    <div class="ins">
+      <div class="badge">1</div>
+      <h3>도감은 "여행 중 어디서 살까"를 바로 풀어 주는 지도형 도구여야 한다</h3>
+      <p class="why"><span class="tag">근거</span>"여행 중 구매할 곳 찾기" 27명(54%), 구매처 찾기·체험 농장 고르기 중 하나라도 고른 사람 34명(68%), 필요한 기능 1위가 주변 판매처·체험 농장 지도 18명(36%).</p>
+      <p class="do"><span class="tag">앱 반영</span>첫 화면을 현재 위치 기준 판매처·체험 농장 지도로 열고, 지도의 가게에서 바로 품종 정보로 넘어가게 한다.</p>
+    </div>
+
+    <div class="ins">
+      <div class="badge">2</div>
+      <h3>품종 이름을 모르는 사람이 절반이라 "이름 검색"이 중심이 되면 안 된다</h3>
+      <p class="why"><span class="tag">근거</span>품종을 거의 구분 못하는 25명(50%) 중 이름 검색을 고른 사람은 1명뿐이고, 전체에서도 이름 검색은 5명(10%)으로 가장 낮다. 이 25명은 질문 추천 7명, 지도 6명, 맛·산미 조건 6명, 목록 둘러보기 5명으로 갈렸다.</p>
+      <p class="do"><span class="tag">앱 반영</span>검색창보다 "몇 가지 질문에 답하면 추천" 시작 화면과 사진 중심 품종 카드를 앞에 두고, 검색은 보조 수단으로 둔다.</p>
+    </div>
+
+    <div class="ins">
+      <div class="badge">3</div>
+      <h3>맛·당도·신맛을 숫자나 그림으로 바로 비교하게 해야 한다</h3>
+      <p class="why"><span class="tag">근거</span>가장 큰 불편이 맛·당도·신맛 비교 15명(30%), 알고 싶은 정보 1위가 맛·당도·신맛 13명(26%). 맛 비교 불편·품종 한눈에 비교 기능·맛 정보 희망 중 하나라도 고른 사람이 33명(66%)이고, 주관식에서도 3건이 수치·그래프 비교를 요청했다.</p>
+      <p class="do"><span class="tag">앱 반영</span>품종 카드마다 당도·산미를 막대나 아이콘으로 보여 주고, 두세 품종을 나란히 놓고 비교하는 화면을 만든다.</p>
+    </div>
+
+    <div class="ins">
+      <div class="badge">4</div>
+      <h3>선물 고르기에서 택배 주문까지 한 흐름으로 이어져야 한다</h3>
+      <p class="why"><span class="tag">근거</span>선물할 때 쓰고 싶다 13명(26%), 선물 추천·택배 주문 기능 13명(26%), 둘 중 하나라도 고른 사람 21명(42%). 주관식에서도 주문·예약 연결 요청이 4건이었다.</p>
+      <p class="do"><span class="tag">앱 반영</span>"받는 분 취향" 질문으로 선물 품종을 추천하고, 품종 상세에서 택배 주문 링크와 같은 품종 다시 주문하기를 제공한다.</p>
+    </div>
+
+    <div class="ins">
+      <div class="badge">5</div>
+      <h3>외국어 지원과 크고 단순한 화면이 이용 폭을 넓힌다</h3>
+      <p class="why"><span class="tag">근거</span>주관식 25명 중 외국어·번역 요청이 5건(20%)으로 가장 많았고, 크고 단순한 화면 요청이 2건 있었다. 응답자 중 60대 이상은 5명(10%)이다.</p>
+      <p class="do"><span class="tag">앱 반영</span>영어·중국어 전환과 품종명·가격 영문 병기를 넣고, 큰 글자 모드와 한 화면 한 기능의 단순한 구성을 기본으로 한다.</p>
+    </div>
+  </section>
+
+  <footer>복수 선택 문항(Q4, Q6, Q7)은 한 사람이 최대 2개까지 골랐기 때문에 비율의 합이 100%를 넘습니다. 비율은 모두 응답자 50명을 기준으로 계산했습니다.</footer>
+</main>
+
+<script>
+const N = 50;
+const pct = c => Math.round(c / N * 100);
+const PAL = ['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)'];
+
+const TILES = [
+  ['50%', '품종을 거의 구분하지 못한다 (25명)'],
+  ['60%', '제주 여행 중 직접 구매·체험한다 (30명)'],
+  ['36%', '내 주변 판매처·체험 농장 지도가 필요하다 (18명)']
+];
+
+const Q = [
+  { no: 1, title: '연령대를 선택해 주세요.', type: 'column',
+    items: [['10대 이하',1],['20대',18],['30대',12],['40대',10],['50대',4],['60대 이상',5]],
+    analysis: ['20대가 18명(36%)으로 가장 많고, 30대 12명, 40대 10명이 뒤를 잇습니다. 20~40대가 40명(80%)을 차지합니다.',
+               '10대 이하는 1명, 50대 이상은 9명이어서 이 연령대의 의견은 참고용으로 보는 것이 좋습니다.'] },
+  { no: 2, title: '제주 감귤을 주로 어떻게 접하시나요?', type: 'donut',
+    items: [['제주 여행 중 직접 구매하거나 체험한다',30],['여행 후 온라인으로 주문한다',11],['마트·시장에서 구매하거나 선물로 받는다',7],['아직 거의 먹어 본 적이 없다',2]],
+    analysis: ['30명(60%)이 제주 여행 중 직접 구매하거나 체험한다고 답했고, 여행 후 온라인 주문이 11명(22%)입니다.',
+               '현장 구매와 이후 재주문이 주된 이용 흐름이라, 도감은 여행 중 현장에서 쓰는 상황을 먼저 고려해야 합니다.'] },
+  { no: 3, title: '감귤 품종을 얼마나 구분하실 수 있나요?', type: 'donut',
+    items: [['거의 구분하지 못한다',25],['3~4가지 정도 안다',16],['5~9가지 정도 안다',9]],
+    analysis: ['절반(25명)이 품종을 거의 구분하지 못하고, 3~4가지를 안다는 사람이 16명(32%)입니다. 5~9가지를 안다는 응답은 9명(18%)뿐입니다.',
+               '품종 지식이 낮아서 이름보다 맛·생김새처럼 쉽게 알아볼 수 있는 설명이 필요해 보입니다.'] },
+  { no: 4, title: '감귤을 고르거나 정보를 찾을 때 가장 불편한 점은 무엇인가요?', type: 'bar', multi: '최대 2개 선택 · 응답 83건',
+    items: [['품종별 맛·당도·신맛 비교가 어려움',15],['품종 이름과 생김새를 구분하기 어려움',12],['어디서 사야 하는지 모름',11],['제철 시기를 알기 어려움',11],['가격이 적당한지 판단하기 어려움',10],['보관·먹는 방법을 모름',9],['정보가 여러 곳에 흩어져 있음',9],['믿을 만한 정보가 부족함',6]],
+    analysis: ['맛·당도·신맛 비교(15명)와 이름·생김새 구분(12명)이 가장 큰 불편이어서, 품종을 알아보고 비교하는 문제가 상위를 차지했습니다.',
+               '구매처와 제철 시기도 각 11명으로 비슷하게 높습니다.'] },
+  { no: 5, title: '감귤 정보는 주로 어디에서 얻으시나요?', type: 'bar',
+    items: [['SNS(인스타그램, 유튜브 등)',10],['여행 가이드북·관광안내소',10],['블로그/후기 사이트',9],['포털/지도 앱 검색',9],['쇼핑몰 상품 설명',6],['지인·판매자 추천',6]],
+    analysis: ['SNS와 여행 가이드북·관광안내소가 각 10명(20%)으로 같고, 블로그·후기와 포털·지도 앱이 각 9명(18%)입니다.',
+               '한 곳으로 쏠리지 않고 여러 채널에 흩어져 있어서, Q4의 "정보가 여러 곳에 흩어져 있음"(9명)과 맞닿아 있습니다.'] },
+  { no: 6, title: '감귤도감을 주로 어떤 상황에서 쓰고 싶으신가요?', type: 'bar', multi: '최대 2개 선택 · 응답 82건',
+    items: [['제주 여행 중 감귤 구매할 곳을 찾을 때',27],['감귤을 사기 전에 품종 고를 때',15],['선물할 감귤 고를 때',13],['감귤 따기 등 체험 농장을 고를 때',9],['아이와 함께 보며 배울 때',9],['먹어 본 품종을 기록·수집할 때',8],['기타',1]],
+    analysis: ['"제주 여행 중 구매할 곳을 찾을 때"가 27명(54%)으로 가장 높아 다른 상황보다 크게 앞섭니다.',
+               '품종 고르기(15명)와 선물 고르기(13명)가 그다음입니다.'] },
+  { no: 7, title: '도감에서 가장 필요한 기능은 무엇인가요?', type: 'bar', multi: '최대 2개 선택 · 응답 81건',
+    items: [['내 주변 판매처·체험 농장 지도',18],['선물용 추천 및 택배 주문',13],['품종별 맛·당도·제철 한눈에 비교',13],['내가 먹어 본 품종 기록(수집 도감)',10],['구매자 후기·평점 모아보기',9],['월별 제철 감귤 달력',9],['보관·먹는 방법 안내',8],['기타',1]],
+    analysis: ['내 주변 판매처·체험 농장 지도가 18명(36%)으로 1위입니다. Q6에서 "구매할 곳을 찾을 때"가 가장 높았던 것과 같은 방향입니다.',
+               '선물·택배 주문과 품종 한눈에 비교가 각 13명(26%)으로 공동 2위입니다.'] },
+  { no: 8, title: '품종 소개에서 가장 알고 싶은 정보는 무엇인가요?', type: 'bar',
+    items: [['맛·당도·신맛',13],['가격대',10],['제철 시기',10],['생김새와 구별하는 방법',8],['영양·효능',5],['어느 지역에서 자랐는지, 품종 이야기',4]],
+    analysis: ['맛·당도·신맛이 13명(26%)으로 가장 많고, 가격대와 제철 시기가 각 10명(20%)입니다.',
+               '영양·효능(5명)과 품종 이야기(4명)는 적어서, 고를 때 바로 쓰는 실용 정보를 더 원하는 것으로 보입니다.'] },
+  { no: 9, title: '원하는 감귤을 찾을 때 어떤 방식이 가장 편할 것 같나요?', type: 'donut',
+    items: [['몇 가지 질문에 답하고 추천받기',13],['지도에서 판매처·체험 농장 찾기',13],['품종 목록에서 직접 둘러보기',13],['맛·산미 같은 조건으로 골라보기',6],['이름을 입력해서 검색',5]],
+    analysis: ['추천받기, 지도에서 찾기, 목록 둘러보기가 각 13명(26%)으로 똑같이 많아 선호가 한 방식에 몰리지 않았습니다.',
+               '이름 검색은 5명(10%)으로 가장 적은데, Q3에서 품종 이름을 거의 모르는 사람이 많았던 것과 관련이 있어 보입니다.'] }
+];
+
+const THEMES = [
+  { name: '외국어·번역 지원', n: 5, quotes: ['English or Chinese support is a must. I could not read most labels at the stand.', '번역 기능이 꼭 필요해요. 가게에서 설명을 읽을 수가 없었어요.'] },
+  { name: '지도·여행 동선', n: 4, quotes: ['여행 중에 감귤 따기 체험할 만한 곳이 어딘지 지도로 바로 보이면 좋겠어요.', '지금 위치에서 가까운 판매처를 바로 보여주는 기능을 가장 원해요.'] },
+  { name: '아이와 함께 쓰기', n: 4, quotes: ['아이가 먹어 본 감귤을 스티커처럼 모으는 도감으로 쓸 수 있으면 아이가 정말 좋아할 것 같아요.', '유모차로 갈 수 있는지 같은 편의 정보도 같이 있으면 좋겠어요.'] },
+  { name: '주문·예약 연결', n: 4, quotes: ['선물로 보낼 때 어떤 품종이 좋은지 알려주고 바로 택배로 보낼 수 있으면 좋겠어요.', '체험 농장 예약까지 한 번에 되면 편할 것 같아요.'] },
+  { name: '맛·품종을 쉽게 비교', n: 3, quotes: ['맛 설명이 추상적이라 당도·산미를 수치나 그래프로 보여주면 좋겠어요.', '품종 이름이 너무 많아서 헷갈려요. 비슷하게 생긴 품종끼리 나란히 비교해서 보여주면 좋겠어요.'] },
+  { name: '크고 단순한 화면', n: 2, quotes: ['글자가 크고 단순해서 어르신도 쉽게 쓸 수 있으면 좋겠습니다.', '렌터카 이동 중에 쓰기 편하게 화면이 단순하면 좋겠어요.'] },
+  { name: '후기·농가 신뢰', n: 2, quotes: ['체험 농장 후기를 믿을 수 있게 모아서 보여주세요.', '믿을 수 있는 농가인지 한눈에 알 수 있으면 좋겠습니다.'] },
+  { name: '제철 달력', n: 1, quotes: ['제철 달력이 있으면 여행 시기를 정할 때 참고할 수 있을 것 같아요.'] }
+];
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+const fmt = c => c + '명 (' + pct(c) + '%)';
+
+function barChart(items) {
+  const wrap = el('div'); const max = Math.max(...items.map(i => i[1]));
+  items.forEach((it, idx) => {
+    const row = el('div', 'bar' + (it[1] === max ? ' top1' : ''));
+    const top = el('div', 'top'); top.append(el('span', 'l', it[0]), el('span', 'v', fmt(it[1])));
+    const track = el('div', 'track'); const fill = el('div', 'fill'); fill.style.width = (it[1] / max * 100) + '%';
+    track.append(fill); row.append(top, track); wrap.append(row);
+  });
+  return wrap;
+}
+
+function columnChart(items) {
+  const wrap = el('div'); const max = Math.max(...items.map(i => i[1]));
+  const cols = el('div', 'cols'); const labels = el('div', 'collabels');
+  items.forEach(it => {
+    const c = el('div', 'col'); const b = el('div', 'b'); b.style.height = (it[1] / max * 150) + 'px';
+    c.append(el('div', 'n', fmt(it[1])), b); cols.append(c); labels.append(el('div', '', it[0]));
+  });
+  wrap.append(cols, labels); return wrap;
+}
+
+function donutChart(items) {
+  const wrap = el('div', 'donutwrap'); const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 120 120'); svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', items.map(i => i[0] + ' ' + i[1] + '명').join(', '));
+  const r = 44, C = 2 * Math.PI * r; let offset = 0;
+  const total = items.reduce((s, i) => s + i[1], 0);
+  items.forEach((it, idx) => {
+    const len = it[1] / total * C;
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', 60); c.setAttribute('cy', 60); c.setAttribute('r', r); c.setAttribute('fill', 'none');
+    c.setAttribute('stroke', PAL[idx % PAL.length]); c.setAttribute('stroke-width', 22);
+    c.setAttribute('stroke-dasharray', (len - 1.2) + ' ' + (C - len + 1.2));
+    c.setAttribute('stroke-dashoffset', -offset); c.setAttribute('transform', 'rotate(-90 60 60)');
+    svg.append(c); offset += len;
+  });
+  const t1 = document.createElementNS(NS, 'text'); t1.setAttribute('x', 60); t1.setAttribute('y', 62); t1.setAttribute('text-anchor', 'middle'); t1.setAttribute('class', 'center-n'); t1.textContent = total;
+  const t2 = document.createElementNS(NS, 'text'); t2.setAttribute('x', 60); t2.setAttribute('y', 76); t2.setAttribute('text-anchor', 'middle'); t2.setAttribute('class', 'center-s'); t2.textContent = '응답자(명)';
+  svg.append(t1, t2);
+  const legend = el('div', 'legend');
+  items.forEach((it, idx) => {
+    const row = el('div', 'it'); const sw = el('span', 'sw'); sw.style.background = PAL[idx % PAL.length];
+    row.append(sw, el('span', 'l', it[0]), el('span', 'v', fmt(it[1]))); legend.append(row);
+  });
+  wrap.append(svg, legend); return wrap;
+}
+
+const tiles = document.getElementById('tiles');
+TILES.forEach(t => { const d = el('div', 'tile'); d.append(el('b', '', t[0]), el('span', '', t[1])); tiles.append(d); });
+
+const charts = document.getElementById('charts');
+Q.forEach(q => {
+  const s = el('section', 'card'); const h = el('h2'); h.append(el('span', 'no', 'Q' + q.no), document.createTextNode(q.title));
+  s.append(h);
+  if (q.multi) s.append(el('p', 'sub', q.multi));
+  else s.append(el('p', 'sub', '단일 선택 · 응답 50건'));
+  s.append(q.type === 'column' ? columnChart(q.items) : q.type === 'donut' ? donutChart(q.items) : barChart(q.items));
+  const a = el('div', 'analysis'); q.analysis.forEach(line => a.append(el('p', '', line))); s.append(a);
+  charts.append(s);
+});
+
+const themes = document.getElementById('themes'); const tmax = Math.max(...THEMES.map(t => t.n));
+THEMES.forEach(t => {
+  const d = el('div', 'theme'); const head = el('div', 'head'); head.append(el('span', '', t.name), el('span', 'v', t.n + '명'));
+  const track = el('div', 'track'); const fill = el('div', 'fill'); fill.style.width = (t.n / tmax * 100) + '%'; track.append(fill);
+  d.append(head, track); t.quotes.forEach(q => d.append(el('q', '', q))); themes.append(d);
+});
+
+const GROUPS = [
+  { name: '여행 중 현장 탐색형', n: 16,
+    age: '20대 6명 · 30대 6명 · 40대 4명 (전원 20~40대)',
+    companion: '문항 없음 · 주관식 단서: 아이 동반 2건, 커플 1건',
+    transport: '문항 없음 · 주관식 단서: 렌터카 이동 중 사용 1건',
+    extra: '제주 여행 중 직접 구매·체험 10명, 정보는 여행 가이드북·관광안내소에서 얻는 사람이 6명으로 가장 많음. 영어로 쓴 주관식 답변 4건.',
+    pain: ['품종 이름과 생김새를 구분하기 어려움', 6], want: ['내 주변 판매처·체험 농장 지도', 10] },
+  { name: '선물 고르기형', n: 12,
+    age: '20대 4명 · 60대 이상 4명 · 30대 2명 · 40대 1명 · 50대 1명 (60대 이상 5명 중 4명이 이 그룹)',
+    companion: '문항 없음 · 주관식 단서 없음',
+    transport: '문항 없음 · 주관식 단서 없음',
+    extra: '여행 중 구매 7명, 마트·시장 구매 4명(다른 그룹보다 많음). 품종을 거의 구분하지 못하는 사람이 7명.',
+    pain: ['어디서 사야 하는지 모름', 5], want: ['보관·먹는 방법 안내', 6] },
+  { name: '아이와 함께 배우는 가족형', n: 9,
+    age: '40대 5명 · 30대 2명 · 50대 2명 (전원 30~50대)',
+    companion: '아이 동반 (9명 전원이 "아이와 함께 보며 배울 때"를 선택)',
+    transport: '문항 없음 · 주관식 단서 없음',
+    extra: '여행 중 구매·체험 5명, 여행 후 온라인 주문 4명. 품종을 3가지 이상 아는 사람이 7명(78%)으로 네 그룹 중 구분 수준이 가장 높음.',
+    pain: ['품종별 맛·당도·신맛 비교가 어려움', 4], want: ['선물용 추천 및 택배 주문', 4] },
+  { name: '먹어 본 품종을 모으는 수집형', n: 8,
+    age: '20대 5명 · 10대 이하 1명 · 30대 1명 · 50대 1명 (20대 중심)',
+    companion: '문항 없음 · 주관식 단서 없음',
+    transport: '문항 없음 · 주관식 단서 없음',
+    extra: '정보를 SNS에서 얻는 사람이 6명으로 대부분이고, 품종을 거의 구분하지 못하는 사람이 5명.',
+    pain: ['정보가 여러 곳에 흩어져 있음', 3], want: ['내가 먹어 본 품종 기록(수집 도감)', 4] }
+];
+const OTHER = 5;
+const gPct = (c, n) => Math.round(c / n * 100);
+
+(function renderGroups() {
+  const stack = document.getElementById('stack'), legend = document.getElementById('stackLegend');
+  stack.setAttribute('aria-label', GROUPS.map(g => g.name + ' ' + g.n + '명').join(', ') + ', 기타 ' + OTHER + '명');
+  GROUPS.forEach((g, i) => {
+    const seg = el('div', '', pct(g.n) + '%'); seg.style.width = (g.n / N * 100) + '%'; seg.style.background = PAL[i];
+    stack.append(seg);
+    const item = el('span'); const sw = el('span', 'sw'); sw.style.background = PAL[i];
+    item.append(sw, document.createTextNode(g.name + ' ' + g.n + '명')); legend.append(item);
+  });
+  const rest = el('div', '', pct(OTHER) + '%'); rest.style.width = (OTHER / N * 100) + '%'; rest.style.background = PAL[5]; stack.append(rest);
+  const ri = el('span'); const rsw = el('span', 'sw'); rsw.style.background = PAL[5]; ri.append(rsw, document.createTextNode('기타 ' + OTHER + '명')); legend.append(ri);
+
+  const wrap = document.getElementById('groupCards');
+  GROUPS.forEach((g, i) => {
+    const card = el('div', 'gcard'); card.style.borderTopColor = PAL[i];
+    card.append(el('h3', '', g.name), el('div', 'size', g.n + '명 · 전체의 ' + pct(g.n) + '%'));
+    const dl = el('dl');
+    const add = (k, v, key) => { dl.append(el('dt', '', k)); dl.append(el('dd', key ? 'key' : '', v)); };
+    add('연령', g.age);
+    add('동행', g.companion);
+    add('이동 수단', g.transport);
+    add('이용 방식', g.extra);
+    add('가장 큰 불편', g.pain[0] + ' — ' + g.pain[1] + '명 (이 그룹의 ' + gPct(g.pain[1], g.n) + '%)', true);
+    add('가장 원하는 기능', g.want[0] + ' — ' + g.want[1] + '명 (이 그룹의 ' + gPct(g.want[1], g.n) + '%)', true);
+    card.append(dl); wrap.append(card);
+  });
+})();
+</script>
+</body>
+</html>
