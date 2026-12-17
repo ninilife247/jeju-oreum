@@ -27,6 +27,9 @@ config.local.js
 *.local.json
 .claude/settings.local.json
 
+# ── 테스트 서버가 만드는 일감·답·로그 ──
+dev/queue/
+
 # ── 작업 중 생기는 파일 ──
 node_modules/
 __pycache__/

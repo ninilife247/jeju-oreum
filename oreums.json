@@ -16,6 +16,7 @@
     {
       "id": 1,
       "name": "성산일출봉",
+      "image": "images/seongsan-ilchulbong.png",
       "region": "동",
       "location": "서귀포시 성산읍 성산리",
       "climbMinutes": 25,
@@ -37,6 +38,7 @@
     {
       "id": 2,
       "name": "새별오름",
+      "image": "images/saebyeol-oreum.png",
       "region": "중산간",
       "location": "제주시 한림읍 금악리",
       "climbMinutes": 35,
@@ -57,6 +59,7 @@
     {
       "id": 3,
       "name": "다랑쉬오름",
+      "image": "images/darangswi-oreum.png",
       "region": "중산간",
       "location": "제주시 구좌읍 세화리",
       "climbMinutes": 25,
@@ -77,6 +80,7 @@
     {
       "id": 4,
       "name": "용눈이오름",
+      "image": "images/yongnuni-oreum.png",
       "region": "중산간",
       "location": "제주시 구좌읍 종달리",
       "climbMinutes": 25,
@@ -97,6 +101,7 @@
     {
       "id": 5,
       "name": "따라비오름",
+      "image": "images/ttarabi-oreum.png",
       "region": "중산간",
       "location": "서귀포시 표선면 가시리",
       "climbMinutes": 35,
@@ -117,6 +122,7 @@
     {
       "id": 6,
       "name": "아부오름",
+      "image": "images/abu-oreum.png",
       "region": "중산간",
       "location": "제주시 구좌읍 송당리",
       "climbMinutes": 10,
@@ -137,6 +143,7 @@
     {
       "id": 7,
       "name": "지미봉",
+      "image": "images/jimibong.png",
       "region": "동",
       "location": "제주시 구좌읍 종달리",
       "climbMinutes": 20,
@@ -150,6 +157,7 @@
     {
       "id": 8,
       "name": "두산봉",
+      "image": "images/dusanbong.png",
       "region": "동",
       "location": "서귀포시 성산읍 시흥리",
       "climbMinutes": 20,
@@ -163,6 +171,7 @@
     {
       "id": 9,
       "name": "우도봉",
+      "image": "images/udobong.png",
       "region": "동",
       "location": "제주시 우도면 연평리",
       "climbMinutes": 20,
@@ -176,6 +185,7 @@
     {
       "id": 10,
       "name": "거문오름",
+      "image": "images/geomun-oreum.png",
       "region": "중산간",
       "location": "제주시 조천읍 선흘리",
       "climbMinutes": 60,
@@ -190,6 +200,7 @@
     {
       "id": 11,
       "name": "금오름",
+      "image": "images/geum-oreum.png",
       "region": "중산간",
       "location": "제주시 한림읍 금악리",
       "climbMinutes": 15,
@@ -203,6 +214,7 @@
     {
       "id": 12,
       "name": "송악산",
+      "image": "images/songaksan.png",
       "region": "남",
       "location": "서귀포시 대정읍 상모리",
       "climbMinutes": 40,
@@ -217,6 +229,7 @@
     {
       "id": 13,
       "name": "삼매봉",
+      "image": "images/sammaebong.png",
       "region": "남",
       "location": "서귀포시 서홍동",
       "climbMinutes": 15,
@@ -229,6 +242,7 @@
     {
       "id": 14,
       "name": "군산오름",
+      "image": "images/gunsan-oreum.png",
       "region": "중산간",
       "location": "서귀포시 안덕면 창천리",
       "climbMinutes": 25,
@@ -241,6 +255,7 @@
     {
       "id": 15,
       "name": "물영아리오름",
+      "image": "images/muryeongari-oreum.png",
       "region": "중산간",
       "location": "서귀포시 남원읍 수망리",
       "climbMinutes": 30,
@@ -254,6 +269,7 @@
     {
       "id": 16,
       "name": "사라봉",
+      "image": "images/sarabong.png",
       "region": "북",
       "location": "제주시 건입동",
       "climbMinutes": 20,
